@@ -1,0 +1,21 @@
+PASS  Blender 5.2.4  01_perovskite_supercrystal             8.9s  std=60.3
+PASS  Blender 5.2.4  02_ceria_nanozyme                      3.8s  std=50.5
+PASS  Blender 5.2.4  03_zno_magnetic_polaron               16.2s  std=61.4
+PASS  Blender 5.2.4  04_electrochromic_wo3                  3.5s  std=58.6
+PASS  Blender 5.2.4  05_twisted_bilayer_graphene            7.6s  std=86.8
+PASS  Blender 5.2.4  06_magnetron_sputtering                5.0s  std=68.6
+PASS  Blender 5.2.4  07_mof_co2_capture                     9.7s  std=74.9
+PASS  Blender 5.2.4  08_sodium_cathode_p2                  29.9s  std=72.2
+PASS  Blender 5.2.4  09_gaa_nanosheet_transistor            3.8s  std=56.6
+PASS  Blender 5.2.4  10_glassware_still_life               12.2s  std=88.6
+PASS  Blender 5.3.0  01_perovskite_supercrystal             7.0s  std=60.4
+PASS  Blender 5.3.0  02_ceria_nanozyme                      3.8s  std=50.5
+PASS  Blender 5.3.0  03_zno_magnetic_polaron               16.7s  std=61.3
+PASS  Blender 5.3.0  04_electrochromic_wo3                  3.8s  std=59.2
+PASS  Blender 5.3.0  05_twisted_bilayer_graphene            8.4s  std=86.8
+PASS  Blender 5.3.0  06_magnetron_sputtering                3.8s  std=68.7
+PASS  Blender 5.3.0  07_mof_co2_capture                     9.0s  std=74.6
+PASS  Blender 5.3.0  08_sodium_cathode_p2                  26.1s  std=71.9
+PASS  Blender 5.3.0  09_gaa_nanosheet_transistor            4.0s  std=56.6
+PASS  Blender 5.3.0  10_glassware_still_life               11.1s  std=88.7
+20/20 passed

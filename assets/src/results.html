@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:620px;padding:48px 64px}
+h2{font:700 38px/1.1 Inter;letter-spacing:-.025em;margin:12px 0 6px}
+.lead{font:400 17px Inter;color:var(--text-secondary);margin-bottom:22px}
+.r{display:grid;grid-template-columns:300px 1fr 70px 90px 100px;gap:14px;align-items:center;height:34px}
+.r .n{font:500 14px 'JetBrains Mono';color:var(--text-primary)}
+.r .b{height:16px;border-radius:4px}
+.r .v{font:700 16px 'JetBrains Mono';text-align:right}
+.r .s{font:400 13px 'JetBrains Mono';color:var(--text-secondary);text-align:right}
+.hd{font:500 12px 'JetBrains Mono';color:var(--text-tertiary);height:24px}
+</style></head><body><div class="frame">
+<div class="eyebrow" id="ey"></div>
+<h2 id="h"></h2>
+<div class="lead" id="ld"></div>
+<div id="rows"></div>
+</div>
+<script>
+const rows=D.covers, mx=Math.max(...rows.map(r=>r.render_seconds)), S=[...rows.map(r=>r.render_seconds)].sort((a,b)=>a-b), med=(S[Math.floor((S.length-1)/2)]+S[Math.floor(S.length/2)])/2;
+document.getElementById('ey').textContent=`MEASURED · ${D.machine} · Blender ${D.blender} · ${D.date}`;
+document.getElementById('h').textContent=`Render time per cover: median ${med.toFixed(0)} s, slowest ${mx.toFixed(0)} s`;
+document.getElementById('ld').textContent=`${D.long_side}px on the long side, ${D.samples} samples, Cycles with OptiX GPU and denoising (Eevee where marked). Blender's own render time; scene build is extra.`;
+const col=r=>r.engine=='eevee'?'var(--haiku)':'var(--sonnet)';
+document.getElementById('rows').innerHTML='<div class="r hd"><span>cover</span><span></span><span style="text-align:right">seconds</span><span style="text-align:right">code lines</span><span style="text-align:right">instances</span></div>'+rows.map(r=>`<div class="r"><span class="n">${r.cover.replace(/_/g,' ').replace(/^(\d+) /,'$1 · ')}</span><span><div class="b" style="width:${Math.max(1.5,r.render_seconds/mx*100)}%;background:${col(r)}"></div></span><span class="v">${r.render_seconds.toFixed(1)}</span><span class="s">${r.loc}</span><span class="s">${r.instances.toLocaleString("en-US")}</span></div>`).join('');
+</script></body></html>

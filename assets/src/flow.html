@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:960px;height:540px;padding:34px 40px}
+.top{position:absolute;left:40px;top:30px;right:40px;display:flex;justify-content:space-between;align-items:baseline}
+.top h2{font:700 22px Inter;letter-spacing:-.01em}
+.code{position:absolute;left:40px;top:84px;width:430px;height:330px;padding:16px 18px}
+.code pre{font:400 12.5px/1.7 'JetBrains Mono';color:#cfcfcf;white-space:pre;overflow:hidden}
+.k{color:var(--sonnet)} .s{color:var(--haiku)} .d{color:var(--text-tertiary)}
+.out{position:absolute;left:500px;top:84px;width:420px;height:330px;overflow:hidden;padding:0}
+.out img{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.bar{position:absolute;left:40px;right:40px;bottom:30px;height:84px;padding:12px 20px}
+.bar .l{font:400 12px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:6px}
+.bar .c{font:500 14px 'JetBrains Mono';color:var(--text-primary);white-space:nowrap;overflow:hidden}
+.pb{height:8px;border-radius:4px;background:#2a2a2a;margin-top:10px;overflow:hidden}.pb i{display:block;height:100%;background:var(--sonnet);width:0}
+.badge{position:absolute;right:12px;top:12px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div class="top"><h2>One script in. One cover out.</h2><span class="eyebrow">blender-science-covers</span></div>
+<div class="card code"><div class="eyebrow">covers/02_ceria_nanozyme/scene.py</div><pre id="c" style="margin-top:12px"></pre></div>
+<div class="card out"><img id="im" src="../../renders/02_ceria_nanozyme.png"><span class="badge" id="bd" style="opacity:0"></span></div>
+<div class="card bar"><div class="l">command</div><div class="c" id="cmd"></div><div class="pb"><i id="pb"></i></div></div>
+</div>
+<script>
+const R=D.covers.find(r=>r.cover=='02_ceria_nanozyme');
+const L=["<span class='k'>args</span> = C.parse_args(res=(800, 1060))","sc = C.setup(args, bg=(0.02, 0.004, 0.03))","","<span class='d'># cut a CeO2 nanoparticle from the fluorite lattice</span>","C.spheres(<span class='s'>\"ce4\"</span>, ce[~is3], 0.135, CE4)","C.spheres(<span class='s'>\"ce3\"</span>, ce[is3], 0.135, CE3)<span class='d'>  # glowing</span>","C.streaks(<span class='s'>\"ros\"</span>, items, ROS)         <span class='d'># light tails</span>","","C.camera((3, -21, 4.5), (0.9, 0, -1.6), 85,","         focus=(0, -2.4, 0.5), fstop=2.8)","C.render(args.out)"];
+const CMD="blender -b --python covers/02_ceria_nanozyme/scene.py -- --out cover.png";
+const clamp=x=>Math.max(0,Math.min(1,x)), CPS=60;
+function render(t){ // loop 9 s
+  let s="",n=Math.floor(Math.max(0,t-0.3)*CPS),left=n;
+  for(const l of L){const plain=l.replace(/<[^>]+>/g,'');if(left>=plain.length){s+=l+"\n";left-=plain.length+1}else{let cut=0,out="",tag=false,cnt=0;for(const ch of l){if(ch=='<')tag=true;if(!tag){if(cnt>=left)break;cnt++}out+=ch;if(ch=='>')tag=false}s+=out;break}}
+  document.getElementById('c').innerHTML=s;
+  const ct=Math.floor(clamp((t-3.2)/1.4)*CMD.length);
+  document.getElementById('cmd').innerHTML=(t>=3.2?'<span style="color:var(--haiku)">$</span> ':'')+CMD.slice(0,ct);
+  const p=clamp((t-4.8)/2.6), im=document.getElementById('im');
+  im.style.opacity=p>0?1:0; im.style.filter=`blur(${(1-p)*14}px) brightness(${0.4+0.6*p})`;
+  document.getElementById('pb').style.width=(p*100)+'%';
+  const bd=document.getElementById('bd'); bd.style.opacity=p>=1?1:0; bd.textContent=`${R.render_seconds.toFixed(1)} s on the GPU`;
+  if(t>8.4) {document.getElementById('c').style.opacity=1}
+}
+render(0);
+</script></body></html>
