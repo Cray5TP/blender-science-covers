@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="A scene.py file is typed, the blender command runs, and the finished cover fades in" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: the plain Python scene file, the only input. Right: the cover `blender -b` renders from it (low-resolution CPU test render). Regenerate with `python analysis/before_after.py --blender <path to blender>`.
+
 ## 🤔 Why
 
 Making a "paper cover" image by hand means hours in a 3D editor. These scripts build the atoms, bonds, glass, light streaks and camera from numbers, so the picture is reproducible, diffable and changeable by editing one line. Every scene is 60 to 140 lines of Python on top of one shared helper module.

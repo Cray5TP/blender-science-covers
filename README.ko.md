@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="scene.py를 입력하고 blender 명령을 실행하면 완성된 표지가 나타나요" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+
+왼쪽은 입력의 전부인 파이썬 장면 파일이에요. 오른쪽은 그 파일로 `blender -b`가 렌더한 표지예요(저해상도 CPU 시험 렌더). `python analysis/before_after.py --blender <blender 경로>`로 다시 만들어요.
+
 ## 🤔 왜 만들었나요
 
 논문 표지 같은 그림을 손으로 만들면 3D 편집기에서 몇 시간이 걸려요. 이 스크립트들은 원자·결합·유리·빛줄기·카메라를 숫자로 만들어서, 그림을 다시 만들 수 있고 diff로 비교할 수 있고 한 줄만 고쳐도 바뀌어요. 장면 하나는 공용 도우미 모듈 위에 얹은 60~140줄짜리 파이썬이에요.
