@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="파이썬 스크립트로 만든 과학 표지 그림 10장, 장당 14초 이하" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="파이썬 스크립트로 만든 과학 표지 그림 10장, 장당 14초 이하" width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,7 +21,7 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-나만의-표지-만들기">🛠️ 직접 만들기</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="표지별 렌더 시간, 코드 줄 수, 인스턴스 수" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="표지별 렌더 시간, 코드 줄 수, 인스턴스 수" width="100%"></p>
 
 > [!NOTE]
 > 이 그림들은 **표지 스타일 콘셉트**, 즉 과학 아이디어를 상상해서 그린 일러스트예요. 실제 저널 표지가 아니고, 저널 이름이나 로고도 없고, 논문 그림을 베끼지도 않았어요. 장면의 영감이 된 논문은 DOI와 함께 [covers/CONCEPTS.md](covers/CONCEPTS.md)에 적어 뒀어요.
@@ -30,7 +30,7 @@
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="전후 비교" width="100%"></p>
 
 왼쪽은 입력의 전부인 파이썬 장면 파일이에요. 오른쪽은 그 파일로 `blender -b`가 렌더한 표지예요(저해상도 CPU 시험 렌더). `python analysis/before_after.py --blender <blender 경로>`로 다시 만들어요.
 

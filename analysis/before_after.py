@@ -14,11 +14,18 @@ from pathlib import Path
 import matplotlib
 from PIL import Image, ImageDraw, ImageFont
 
+KO = "--ko" in sys.argv  # Korean twin: crops the panels of the English image (no re-render) -> before-after.ko.png
 W, PAD, PH = 1600, 40, 620  # canvas width, padding, panel image height
 BG, PANEL, FG, DIM = (24, 24, 27), (39, 39, 42), (244, 244, 245), (161, 161, 170)
 
 
 def _font(size, bold=False):
+    if KO:  # Hangul-capable system font (Windows: Malgun Gothic)
+        for n in ("malgunbd.ttf" if bold else "malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"):
+            try:
+                return ImageFont.truetype(n, size)
+            except OSError:
+                pass
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / name), size)
 
@@ -45,13 +52,13 @@ def compose(before, after, cap_before, cap_after, out):
     ph = max(im.height for im in ims) + 24
     canvas = Image.new("RGB", (W, PAD + 70 + ph + 120), BG)
     d = ImageDraw.Draw(canvas)
-    for k, (im, label, cap, col) in enumerate(zip(ims, ("Before", "After"), (cap_before, cap_after),
+    for k, (im, label, cap, col) in enumerate(zip(ims, (("이전", "이후") if KO else ("Before", "After")), (cap_before, cap_after),
                                                   ((239, 120, 70), (52, 211, 153)))):
         x = PAD + k * (pw + PAD)
         d.text((x, PAD), label, font=_font(34, True), fill=col)
         d.rounded_rectangle((x, PAD + 70, x + pw, PAD + 70 + ph), 12, fill=PANEL)
         canvas.paste(im, (x + (pw - im.width) // 2, PAD + 70 + (ph - im.height) // 2))
-        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 62)), font=_font(19), fill=DIM, spacing=6)
+        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 44 if KO else 62)), font=_font(19), fill=DIM, spacing=6)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out)
 
@@ -69,7 +76,21 @@ def code_image(lines=26, size=(760, 640)):
     return img
 
 
+def main_ko():
+    """Reuse the two panels already in assets/before-after.png (same numbers: 121 lines, 4 s)."""
+    en = Image.open(ROOT / "assets" / "before-after.png")
+    pw = (W - 3 * PAD) // 2
+    y = PAD + 70
+    ph = 620
+    compose(en.crop((PAD, y, PAD + pw, y + ph)), en.crop((2 * PAD + pw, y, 2 * PAD + 2 * pw, y + ph)),
+            "입력: scene.py, 평범한 Python 121줄(앞 26줄만 표시), Blender 창 없음",
+            "그 파일에 blender -b를 돌린 결과: 표지, 540 x 710, 샘플 16, CPU, 시동 포함 4초",
+            ROOT / "assets" / "before-after.ko.png")
+
+
 def main():
+    if KO:
+        return main_ko()
     a = sys.argv[1:]
     exe = a[a.index("--blender") + 1] if "--blender" in a else os.environ.get("BLENDER", "blender")
     out = Path(tempfile.mkdtemp()) / "cover.png"
