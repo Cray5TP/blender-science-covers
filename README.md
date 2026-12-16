@@ -28,6 +28,10 @@
 
 <p align="center"><img src="assets/flow.gif" alt="A scene.py file is typed, the blender command runs, and the finished cover fades in" width="88%"></p>
 
+## 🌱 New here?
+
+Science journals put eye-catching pictures on their covers, such as glowing crystals, atoms and glass lab equipment. Making one by hand in a 3D editor takes hours. Here each picture is a short Python script that describes the scene with numbers (where the atoms sit, how bright the light is), and Blender, a free 3D program, draws it. The repo has 10 ready scenes and a helper skill for making new ones. It is for researchers, students and designers who want a good-looking science illustration. The headline "8.6 s" is the typical time one graphics card needed to draw a finished cover picture from its script.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -81,6 +85,8 @@ Measured on 2026-12-14 with Blender 5.2.4 on Windows 11, Ryzen 9 7950X3D, RTX 40
 - **Atom count is cheap.** The ZnO scene draws 146,264 instanced spheres in 10.6 s. The glassware scene has zero instances and takes longer.
 - **Small code.** 63 to 139 code lines per scene (comments and blank lines not counted).
 
+**How to read the numbers:** render time is better when lower, and 5 to 14 s for a 1600 px picture is fast; the slowest scene is the one with real glass and liquids, not the one with the most atoms, because glass is hard for the computer to light. The line count says how little code a scene needs (fewer is easier to change). The "20 / 20" check is a pass/fail test that each scene renders a small picture that is not blank: it proves the scenes run, not that they look good (the author checked that by eye). Your times will differ with your graphics card.
+
 <table><tr>
 <td width="50%"><img src="renders/02_ceria_nanozyme.png" alt="Fig. 1 ceria nanozyme"><br><sub><b>Fig. 1</b> <code>02_ceria_nanozyme</code>: 25,256 instances, 5.4 s.</sub></td>
 <td width="50%"><img src="renders/05_twisted_bilayer_graphene.png" alt="Fig. 2 twisted bilayer graphene"><br><sub><b>Fig. 2</b> <code>05_twisted_bilayer_graphene</code>: 92,816 instances, 9.3 s.</sub></td>
@@ -109,6 +115,31 @@ The repo includes a Claude Code skill, [skills/science-cover/SKILL.md](skills/sc
 - Structures are simplified for readability: WO3 is drawn pseudo-cubic, amorphous or disordered parts are random illustrations, device sizes are arbitrary units. Do not use a scene as a scientific figure.
 - Scenes lay out an empty band at the top in 07, 08 and 09 for a title; there is no text rendering here.
 - The COD licence statement was read from the bundled file headers; I could not re-read the COD website from my build environment.
+
+## 📖 Words used here
+
+- **Blender:** a free 3D program. `blender -b` runs it without a window.
+- **Procedural:** made by rules and numbers in code instead of modelled by hand.
+- **Render / render time / samples / noise / denoising:** rendering turns the scene into a picture. Samples are the tries per pixel; more samples means a cleaner picture but a longer wait. Denoising cleans leftover grain.
+- **Cycles / Eevee:** Blender's realistic renderer (slower, accurate with glass) and its fast one (only approximates glass and volumes).
+- **GPU / OptiX / CUDA / HIP / oneAPI / Metal / CPU:** the graphics card and the ways Blender uses NVIDIA, AMD, Intel and Apple cards, versus the main processor.
+- **Instance / instancing:** many copies of one object that share the same data, so 100,000 atoms are cheap.
+- **Geometry nodes:** Blender's node-based tool for building shapes by rules.
+- **Hull / octahedron / tetrahedron:** a solid shape drawn around a group of atoms; an octahedron has 8 faces and a tetrahedron 4.
+- **Bond / atom / vacancy:** a bond joins two atoms; a vacancy is an empty spot where an atom should be.
+- **Perovskite, CsPbBr3, CeO2, ZnO, WO3, MOF-5, graphene:** materials used as subjects, for example a light-emitting crystal (perovskite), a cerium oxide nanoparticle, a zinc oxide semiconductor, a tungsten oxide that changes colour, a porous gas-capturing framework (MOF-5) and a one-atom-thick carbon sheet.
+- **Moire pattern:** a larger repeating pattern that appears when two fine grids are laid on top of each other with a slight twist.
+- **Polaron / magnetic polaron:** a small cloud around a charge that interacts with nearby atoms; here it lines up tiny magnets (spins).
+- **Plasma / magnetron sputtering:** a glowing gas that is used to coat surfaces with thin films in a vacuum chamber.
+- **GAA nanosheet transistor:** a modern computer-chip switch whose gate wraps all around thin sheets.
+- **Nanozyme / nanocrystal / nanoparticle:** extremely tiny particles with useful properties.
+- **COD / CIF:** the Crystallography Open Database, a free collection of real crystal structures, and CIF, the file format for them.
+- **DOI:** a permanent web ID for a scientific paper.
+- **Skill (`SKILL.md`):** a how-to file that Claude Code loads when it fits the task.
+- **Smoke test:** a quick check that something runs at all and does not produce nothing.
+- **Bloom / grain / grade:** photo-style effects: glow around bright spots, film noise, colour toning.
+- **PATH / PNG / JSON / Pillow / NumPy:** the list of folders where programs are found, a picture file type, a data text file, and two Python libraries (pictures, maths).
+- **MIT:** a licence that lets you use and change the code freely.
 
 ## ⭐ If this helped
 
